@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Manajemen Produk</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    input, button {
+      margin: 5px;
+      padding: 8px;
+    }
+    .produk {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Manajemen Produk</h2>
+
+  <!-- FORM TAMBAH PRODUK -->
+  <h3>Tambah Produk</h3>
+  <input type="number" id="id" placeholder="ID">
+  <input type="text" id="nama" placeholder="Nama Produk">
+  <input type="number" id="harga" placeholder="Harga">
+  <button id="btnTambah">Tambah</button>
+
+  <!-- HAPUS PRODUK -->
+  <h3>Hapus Produk</h3>
+  <input type="text" id="hapusId" placeholder="Masukkan ID (pisah koma)">
+  <button id="btnHapus">Hapus</button>
+
+  <!-- TAMPILKAN PRODUK -->
+  <h3>Daftar Produk</h3>
+  <button id="btnTampil">Tampilkan Produk</button>
+
+  <div id="output"></div>
+
+  <script>
+    // ==========================
+    // DATA PRODUK (minimal 5)
+    // ==========================
+    let produkList = [
+      { id: 1, nama: "Laptop", harga: 12000000 },
+      { id: 2, nama: "Smartphone", harga: 5000000 },
+      { id: 3, nama: "Tablet", harga: 3000000 },
+      { id: 4, nama: "Headphone", harga: 800000 },
+      { id: 5, nama: "Keyboard", harga: 500000 }
+    ];
+
+    const output = document.getElementById("output");
+
+    // ==========================
+    // TAMPILKAN PRODUK (Destructuring)
+    // ==========================
+    function tampilkanProduk() {
+      output.innerHTML = "";
+
+      produkList.forEach(({ id, nama, harga }) => {
+        const div = document.createElement("div");
+        div.className = "produk";
+        div.innerHTML = `ID: ${id} | Nama: ${nama} | Harga: Rp${harga}`;
+        output.appendChild(div);
+      });
+    }
+
+    // ==========================
+    // TAMBAH PRODUK (Spread)
+    // ==========================
+    function tambahProduk(id, nama, harga) {
+      const produkBaru = { id, nama, harga };
+      produkList = [...produkList, produkBaru];
+    }
+
+    // ==========================
+    // HAPUS PRODUK (Rest Parameter)
+    // ==========================
+    function hapusProduk(...ids) {
+      produkList = produkList.filter(p => !ids.includes(p.id));
+    }
+
+    // ==========================
+    // EVENT LISTENER
+    // ==========================
+    document.getElementById("btnTambah").addEventListener("click", () => {
+      const id = parseInt(document.getElementById("id").value);
+      const nama = document.getElementById("nama").value;
+      const harga = parseInt(document.getElementById("harga").value);
+
+      if (!id || !nama || !harga) {
+        alert("Isi semua data!");
+        return;
+      }
+
+      tambahProduk(id, nama, harga);
+      tampilkanProduk();
+    });
+
+    document.getElementById("btnHapus").addEventListener("click", () => {
+      const input = document.getElementById("hapusId").value;
+      
+      // ubah "1,2,3" jadi array angka
+      const ids = input.split(",").map(id => parseInt(id.trim()));
+
+      hapusProduk(...ids);
+      tampilkanProduk();
+    });
+
+    document.getElementById("btnTampil").addEventListener("click", () => {
+      tampilkanProduk();
+    });
+
+    // tampilkan awal
+    tampilkanProduk();
+  </script>
+
+</body>
+</html>
